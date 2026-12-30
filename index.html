@@ -3,26 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>meet caroline!</title>
-    <link rel="icon" type="image/png" href="/flower.png" />
-    <meta name="description" content="Personal portfolio showcasing product management projects and experiences" />
-    <meta name="author" content="PM Portfolio" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <meta property="og:title" content="Portfolio | Product Management" />
-    <meta property="og:description" content="Personal portfolio showcasing product management projects and experiences" />
+    <meta name="theme-color" content="#e9e8dc" />
+    <title>Caroline Ge — Products, people & side quests</title>
+    <!-- Desktop Drawer favicon: folder icon with warm sage and gold colours. -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F8F4E9'/%3E%3Cpath d='M10 21c0-2 2-4 4-4h15l5 6h16c2 0 4 2 4 4v21c0 3-2 4-5 4H14c-2 0-4-1-4-4V21z' fill='%23DAB970' stroke='%23596F55' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M10 27h44' stroke='%23596F55' stroke-width='2'/%3E%3C/svg%3E" />
+    <meta name="description" content="Caroline Ge's portfolio: product design, strategy, personal experiments, and side quests. A little corner of the internet arranged like a desktop." />
+    <meta name="author" content="Caroline Ge" />
+    <meta property="og:title" content="Caroline Ge — Products, people & side quests" />
+    <meta property="og:description" content="Product work, personal builds, and side quests—arranged like a desktop." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
-
+    <meta property="og:url" content="https://carolinege.me" />
+    <meta property="og:image" content="https://carolinege.me/social-preview.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@lovable_dev" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta name="twitter:image" content="https://carolinege.me/social-preview.jpg" />
   </head>
-
   <body>
     <div id="root"></div>
+    <script>
+      // Restore a direct project URL after the GitHub Pages 404 fallback.
+      try {
+        const deepLink = sessionStorage.getItem('portfolio-deep-link');
+        if (deepLink) {
+          sessionStorage.removeItem('portfolio-deep-link');
+          history.replaceState(null, '', deepLink);
+        }
+      } catch (e) { /* Keep the homepage usable if storage is unavailable. */ }
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

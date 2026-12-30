@@ -15,7 +15,7 @@ export type ProjectContentValue =
 export interface Project {
   id: string;
   title: string;
-  status: "completed" | "in progress";
+  status: "Completed" | "In progress";
   lifecycleStep?: string;
   description: string;
   vision?: string;
@@ -30,20 +30,49 @@ export interface Project {
   projectContent?: {
     [key: string]: ProjectContentValue;
   };
-  architectureContent?: string | string[] | Array<any>;
-  frdContent?: string | string[] | Array<any>;
+  architectureContent?: string | string[] | Array<unknown>;
+  frdContent?: string | string[] | Array<unknown>;
 }
 
 export const projects: Project[] = [
+
+  {
+    id: "campus-capsule",
+    title: "Campus Capsule",
+    status: "In progress",
+    description: "A map-first memory diary and campus exploration companion for Western students, built around places and the stories that happen there.",
+    vision: "Make it easier to remember not just where you went, but what happened there.",
+    skills: ["Product Design", "React", "MapLibre", "Interaction Design", "User Sign-in/Auth"],
+    githubLink: "https://github.com/caroge13/campus-capsule",
+    websiteLink: "https://campuscapsule.vercel.app",
+    projectContent: {
+      "problem": "The places that shape university life become familiar, but memories about those places are easy to lose or scatter across photo albums.",
+      "product decisions": "Built a map-first experience, with memories attached directly to places, a manually curated catalogue of 54 locations, visit states, and an exploratory time capsule. Prioritized a free map stack and keeping the user in the experience.",
+      "what's next": "Mobile polish and final testing are on the V1 roadmap. The current build was deployed for private testing."
+    }
+  },
+  {
+    id: "million-ways",
+    title: "Million Ways",
+    status: "In progress",
+    description: "A financial exploration tool that pairs an interactive assessment with projections and changeable scenarios, presented through a technical blueprint metaphor.",
+    vision: "Turn abstract money decisions into an experience people can investigate.",
+    skills: ["Mahine Learning", "Product Design", "Data Visualization", "React", "Scenario Modeling"],
+    githubLink: "https://github.com/caroge13/million-ways",
+    projectContent: {
+      "problem": "Forecasts can look precise while hiding their assumptions. A list of numbers alone does not invite exploration.",
+      "product decisions": "Structured the experience as a journey: the interactive object assembles as the user answers questions, then gives way to projections and editable what-if assumptions.",
+      "what's next": "Net-worth modeling and stronger real-data context are planned improvements; the current what-if and investment scenarios are already working."
+    }
+  },
   {
     id: "lilaccare",
     title: "Lilac Care",
-    status: "completed",
+    status: "Completed",
     description: "Created a 'Letting Go with Mindfulness' intervention for the Lilac Care app that helps patients and their therapists track progress in between sessions.",
-    impact: "Implemented on the app and shipped to clinics",
+    impact: "Implemented on the app and shipped live on the Apple Store",
     skills: ["Front-end Development", "User Requirements Research", "Mobile App Development", "UI/UX Design"],
     figmaLink: "https://www.figma.com/design/jmoXxkZQr5Ds16KlnnzroO/tranquilo?node-id=0-1&t=O6dViLWIyV4OWZeI-1",
-    image: "/tranquilo_project.png",
     projectContent: {
       "objective": "Create the 'Letting Go with Mindfulness' intervention for the Lilac Care app, based on peer-reviewed literature. It should be user-friendly, consistent with Lilac Care's existing design language, and easy to integrate into the app's existing features. It should not require the user to input text too often, instead prioritizing guided mindfulness, minimizing friction and the number of clicks required.",
       "development": "Analyzed existing features, researched best practices for mindfulness interventions, and worked with the Lilac Care team to design the intervention. Explored multiple metaphors like typing a thought onto a leaf then watching it drift away, but ultimately decided on an ink drop fading once dropped in water. Created the front-end using Figma Make (React).",
@@ -53,13 +82,12 @@ export const projects: Project[] = [
   {
     id: "kind-lines",
     title: "Kind Lines",
-    status: "in progress",
+    status: "In progress",
     description: "Web app that encourages acts of kindness through a desire lines metaphor, where each act of kindness logged by a friend in a group contributes to a shared world. Built this to try out gamification features!",
     vision: "One act of kindness, like one person walking off the paved path, doesn't seem to make much of a difference, but when enough people do it, it can create a better world.",
     skills: ["UI/UX Design", "Persistence", "Community Features","Ideation", "Gamification", "Web Development"],
     githubLink: "https://github.com/caroge13/kind-lines",
     websiteLink: "https://kind-lines.vercel.app",
-    image: "/kindlines_project.png",
     projectContent: {
       "development": "Built the web app using React, Tailwind CSS, and Vite. Implemented the desire lines metaphor using SVG paths. Added gamification features like community stats and game store where users can purchase items.",
       "iterations & improvements": "Mobile app version to further minimize friction of logging acts of kindness, option to gift inventory items to friends, general UI improvements like smoother walking/path deepening, environment animations.",
@@ -69,7 +97,7 @@ export const projects: Project[] = [
   {
     id: "minit",
     title: "Minit",
-    status: "completed",
+    status: "Completed",
     description: "Project for a BrainStation Product Management Certification Course led by Njeri Grevious, Senior PM - Copilot Experiences @ Microsoft. Built a product to combat the 'hobby crisis' and increase mindfulness.",
     vision: "Help people return to creative habits with more ease and mindfulness.",
     skills: ["Product Management Process", "Hypothesis Testing", "User Research & Personas", "Value Proposition", "Product Strategy"],
@@ -88,7 +116,7 @@ export const projects: Project[] = [
   {
     id: "duolingo",
     title: "Duolingo",
-    status: "completed",
+    status: "Completed",
     description: "Conducted a product case study and proposed a new ML optimization feature for Duolingo, project for Ivey Product Management Society Fellowship.",
     vision: "Encourage users to meaningfully learn a language on Duolingo, and eventually convert to a paid tier.",
     skills: ["Product Management Process", "PRD Writing", "User Research & Personas", "Machine Learning", "Product Strategy"],
