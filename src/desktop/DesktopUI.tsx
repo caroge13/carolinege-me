@@ -3,10 +3,10 @@ import { Link, useLocation } from 'react-router-dom';
 import {
   ArrowRight, ArrowUpRight, BookOpen,
   BriefcaseBusiness, ChevronDown, ChevronRight, ExternalLink, FileText,
-  Folder, Mail, MapPin, Monitor,
+  Folder, Mail, Monitor,
 } from 'lucide-react';
 import { featuredProjects, futureIdeas, workItems, questItems, contactLinks, type FeaturedProject, type ProjectStatus as ProjectStatusType } from '@/data/desktopContent';
-import { getProjectById } from '@/data/projects';
+import { getProjectById, projects } from '@/data/projects';
 
 // Every window is self-navigating. Only destinations with real pages appear as breadcrumbs.
 const folderLinks = [
@@ -56,7 +56,7 @@ function WindowFolderMenu({ pathname }: { pathname: string }) {
   </div>;
 }
 
-function WindowChrome({ title, path, pathTo, note }: {title: string; path?: string; pathTo?: string; note?: string}) {
+function WindowChrome({ title, path, pathTo }: {title: string; path?: string; pathTo?: string}) {
   const { pathname } = useLocation();
   const folderHref = folderRoutes[title];
   const displayTitle = title === 'side-quests' ? 'side quests' : title === 'documents' ? 'résumé' : title;
@@ -70,17 +70,16 @@ function WindowChrome({ title, path, pathTo, note }: {title: string; path?: stri
         : <span className="window-crumb is-current">{displayTitle}</span>}
       {path && pathTo && <><span className="window-slash" aria-hidden="true">/</span><Link to={pathTo} className={`window-crumb window-leaf ${pathname === pathTo ? 'is-current' : ''}`} aria-current={pathname === pathTo ? 'page' : undefined}>{path}</Link></>}
     </nav>
-    {note && <span className="window-note">{note}</span>}
     <WindowFolderMenu pathname={pathname}/>
   </div>;
 }
 
-export function WindowPanel({ title, path, pathTo, note, children, className = '', as = 'section' }: {
-  title: string; path?: string; pathTo?: string; note?: string; children: ReactNode; className?: string; as?: 'section' | 'div' | 'article';
+export function WindowPanel({ title, path, pathTo, children, className = '', as = 'section' }: {
+  title: string; path?: string; pathTo?: string; children: ReactNode; className?: string; as?: 'section' | 'div' | 'article';
 }) {
   const Tag = as;
   return <Tag className={`app-window ${className}`}>
-    <WindowChrome title={title} path={path} pathTo={pathTo} note={note}/>
+    <WindowChrome title={title} path={path} pathTo={pathTo}/>
     {children}
   </Tag>;
 }
@@ -90,9 +89,9 @@ function FolderArt({ type }: { type: 'projects' | 'work' | 'quests' | 'contact' 
   return <span className="folder-art" aria-hidden="true"><span className="folder-tab"/><span className="folder-face">{glyph}</span></span>;
 }
 
-export function DesktopFolder({ to, label, type, sub }: { to: string; label: string; type: 'projects' | 'work' | 'quests' | 'contact'; sub?: string }) {
+export function DesktopFolder({ to, label, type }: { to: string; label: string; type: 'projects' | 'work' | 'quests' | 'contact' }) {
   return <Link className="desktop-folder" to={to} aria-label={`Open ${label}`}>
-    <FolderArt type={type}/><span className="desktop-folder-label">{label}</span>{sub && <small>{sub}</small>}
+    <FolderArt type={type}/><span className="desktop-folder-label">{label}</span>
   </Link>;
 }
 
@@ -106,19 +105,6 @@ export function SiteFrame({ children }: { children: ReactNode }) {
 }
 
 
-function PreviewPlaceholder({ kind }: {kind:'map-placeholder'|'blueprint-placeholder'}) {
-  if(kind === 'map-placeholder') return <div className="placeholder-screen map-screen" role="img" aria-label="Illustrative map placeholder for Campus Capsule">
-    <div className="map-street s1"/><div className="map-street s2"/><div className="map-street s3"/><div className="map-street s4"/><div className="map-street s5"/>
-    <div className="map-water"/><span className="map-label m1">UC HILL</span><span className="map-label m2">WELDON</span><span className="map-label m3">THAMES</span><span className="map-label m4">UCC</span>
-    <MapPin className="map-pin pin-a" size={30} fill="#d17a5b" color="#fff"/><MapPin className="map-pin pin-b" size={24} fill="#d3a959" color="#fff"/><MapPin className="map-pin pin-c" size={26} fill="#729e9e" color="#fff"/>
-    <span className="sample-image-label">preview artwork · screenshot to come</span>
-  </div>;
-  return <div className="placeholder-screen blueprint-screen" role="img" aria-label="Illustrative blueprint placeholder for Million Ways">
-    <div className="blueprint-orbit"><svg viewBox="0 0 300 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M150 30 248 88v113l-98 55-98-55V88L150 30Z" stroke="#b4cfba" strokeWidth="2.5"/><path d="m52 88 98 57 98-57M150 145v111M101 59l98 58v112M199 59l-98 58v112M52 201l98-56 98 56" stroke="#9bc4a5" strokeWidth="1.4"/><path d="m150 30 0 115m-98 56 147-84" stroke="#ead9ad" strokeWidth="1.5" strokeDasharray="5 6"/></svg></div>
-    <span className="blueprint-caption">million ways / interactive model</span><span className="sample-image-label">preview artwork · screenshot to come</span>
-  </div>;
-}
-
 function PreviewScreen({
   project,
   device,
@@ -126,10 +112,6 @@ function PreviewScreen({
   project: FeaturedProject;
   device: 'desktop' | 'mobile';
 }) {
-  if (project.preview !== 'image') {
-    return <PreviewPlaceholder kind={project.preview} />;
-  }
-
   const imageSrc =
     device === 'mobile'
       ? (project.mobileImage || project.image)
@@ -146,11 +128,11 @@ function PreviewScreen({
   );
 }
 
-export function DeviceShowcase({ project, compact = false }: {project:FeaturedProject;compact?:boolean}) {
-  return <div className={`devices-stage devices-${project.id} ${compact?'devices-compact':''}`}>
+export function DeviceShowcase({ project }: {project:FeaturedProject}) {
+  return <div className={`devices-stage devices-${project.id}`}>
 
     <div className="laptop-device"><div className="laptop-lid"><div className="laptop-camera"/><div className="laptop-display"><PreviewScreen project={project} device="desktop" /></div></div><div className="laptop-base"/></div>
-    {!compact && <div className="phone-device"><div className="phone-notch"/><div className="phone-display"><PreviewScreen project={project} device="mobile" /></div></div>}
+    <div className="phone-device"><div className="phone-notch"/><div className="phone-display"><PreviewScreen project={project} device="mobile" /></div></div>
 
   </div>;
 }
@@ -164,6 +146,7 @@ function ProjectStatus({ status }: { status: ProjectStatusType }) {
 export function ProjectBrowser({ large = false }: {large?:boolean}) {
   const [selectedId, setSelectedId] = useState('kind-lines');
   const selected = featuredProjects.find(p=>p.id===selectedId) ?? featuredProjects[0];
+  const selectedSkills = projects.find(p => p.id === selected.id)?.skills ?? [];
   return <WindowPanel title="projects" path={selected.id} pathTo={`/project/${selected.id}`} className={`project-browser ${large?'project-browser-large':''}`}>
     <div className="project-browser-body">
       <div className="project-switcher" role="group" aria-label="Browse projects">
@@ -186,10 +169,23 @@ export function ProjectBrowser({ large = false }: {large?:boolean}) {
           <p className="focus-headline">{selected.headline}</p>
           <dl className="decision-list">
             <div><dt>Shipped</dt><dd>{selected.shipped}</dd></div>
-            <div><dt>Constraint</dt><dd>{selected.constraint}</dd></div>
+            <div><dt>Problem</dt><dd>{selected.problem}</dd></div>
             <div><dt>Decision</dt><dd>{selected.decision}</dd></div>
             <div><dt>Result</dt><dd>{selected.result}</dd></div>
           </dl>
+          {selectedSkills.length > 0 && (
+            <div className="project-skills">
+              <span className="project-skills-label">Skills & tools</span>
+
+              <div className="project-skills-list">
+                {selectedSkills.map(skill => (
+                  <span className="project-skill" key={skill}>
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
           <div className="focus-actions"><Link className="primary-action" to={`/project/${selected.id}`}>open case study <ArrowUpRight size={17}/></Link>{selected.live && <a className="text-action" href={selected.live} target="_blank" rel="noopener noreferrer">visit live site <ExternalLink size={15}/></a>}</div>
         </div>
       </div>
@@ -287,7 +283,7 @@ export function ProjectDetailPage() {
   const legacy=getProjectById(id);
   if(!featured||!legacy) return <SiteFrame><div className="not-found"><h1>Couldn't find that project.</h1><Link to="/projects">Back to projects <ArrowRight size={16}/></Link></div></SiteFrame>;
   const process=Object.entries(legacy.projectContent??{});
-  return <SiteFrame><WindowPanel title="projects" path={featured.title} pathTo={`/project/${id}`} className="case-page-window"><div className="case-top"><span className="eyebrow">{featured.category}</span><ProjectStatus status={featured.status}/></div><div className="case-heading"><h1>{featured.headline}</h1><p>{featured.intro}</p><ProjectLinks id={id}/></div><div className="case-visual-surface case-visual-window"><DeviceShowcase project={featured}/></div><div className="case-study-grid"><aside className="case-aside"><h2>{featured.title}</h2><p>{featured.category}</p></aside><div className="case-study-body"><section className="case-section"><div className="case-section-kicker">01 / THE PROBLEM</div><h2>What needed to change?</h2><p>{featured.constraint}</p></section><section className="case-section"><div className="case-section-kicker">02 / THE CHOICES</div><h2>The decision, not just the deliverable.</h2><dl className="case-decisions"><div><dt>Shipped</dt><dd>{featured.shipped}</dd></div><div><dt>Decision</dt><dd>{featured.decision}</dd></div><div><dt>Result</dt><dd>{featured.result}</dd></div></dl></section><section className="case-section"><div className="case-section-kicker">03 / THE PROCESS</div><h2>Notes from the build.</h2>{process.length ? process.map(([heading, content])=><div className="legacy-process" key={heading}><h3>{heading.replace(/\b\w/g, c=>c.toUpperCase())}</h3>{typeof content==='string' ? <p>{content}</p> : <p>Open the source presentation or linked documentation for the complete material.</p>}</div>):<p>More detailed process notes coming soon.</p>}{/* TODO(PORTFOLIO-COPY): Add research evidence, real final screenshots and any verified launch metrics for this project. Keep measurable claims sourced. */}</section></div></div><div className="case-end"><Link className="underlined-action" to="/projects">all projects <ArrowRight size={17}/></Link></div></WindowPanel></SiteFrame>;
+  return <SiteFrame><WindowPanel title="projects" path={featured.title} pathTo={`/project/${id}`} className="case-page-window"><div className="case-top"><span className="eyebrow">{featured.category}</span><ProjectStatus status={featured.status}/></div><div className="case-heading"><h1>{featured.headline}</h1><p>{featured.intro}</p><ProjectLinks id={id}/></div><div className="case-visual-surface case-visual-window"><DeviceShowcase project={featured}/></div><div className="case-study-grid"><aside className="case-aside"><h2>{featured.title}</h2><p>{featured.category}</p></aside><div className="case-study-body"><section className="case-section"><div className="case-section-kicker">01 / THE PROBLEM</div><h2>What needed to change?</h2><p>{featured.problem}</p></section><section className="case-section"><div className="case-section-kicker">02 / THE CHOICES</div><h2>The decision.</h2><dl className="case-decisions"><div><dt>Shipped</dt><dd>{featured.shipped}</dd></div><div><dt>Decision</dt><dd>{featured.decision}</dd></div><div><dt>Result</dt><dd>{featured.result}</dd></div></dl></section><section className="case-section"><div className="case-section-kicker">03 / THE PROCESS</div><h2>Notes from the build.</h2>{process.length ? process.map(([heading, content])=><div className="legacy-process" key={heading}><h3>{heading.replace(/\b\w/g, c=>c.toUpperCase())}</h3>{typeof content==='string' ? <p>{content}</p> : <p>Open the source presentation or linked documentation for the complete material.</p>}</div>):<p>More detailed process notes coming soon.</p>}{/* TODO(PORTFOLIO-COPY): Add research evidence, real final screenshots and any verified launch metrics for this project. Keep measurable claims sourced. */}</section></div></div><div className="case-end"><Link className="underlined-action" to="/projects">all projects <ArrowRight size={17}/></Link></div></WindowPanel></SiteFrame>;
 }
 
 export function ResumePage(){return <SiteFrame><WindowPanel title="documents" className="resume-window" ><div className="resume-controls"><span>Resume preview</span><a className="primary-action" href="/CarolineGe_Resume.pdf" download="CarolineGe_Resume.pdf">download PDF <ArrowUpRight size={16}/></a></div><iframe title="Caroline Ge resume" src="/CarolineGe_Resume.pdf#toolbar=0"/></WindowPanel></SiteFrame>}

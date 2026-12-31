@@ -12,7 +12,7 @@ It's also a stop along the way, not the final destination. I'm planning a more s
 
 ## Inside the desktop
 
-- **Projects:** Personal builds and product case studies live together. Select a project to see what shipped, the constraint, the decision, and the result. The `ideas/` subfolder contains short notes on concepts I might build next.
+- **Projects:** Personal builds and product case studies live together. Select a project to see what shipped, the problem, the decision, and the result. The `ideas/` subfolder contains short notes on concepts I might build next.
 - **Work:** Roles across product, analytics, operations, and consulting.
 - **Side quests:** Communities, public speaking, creative pursuits, and life outside internships.
 - **Contact:** The easiest ways to reach me, plus my résumé.

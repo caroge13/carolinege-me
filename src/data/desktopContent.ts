@@ -3,7 +3,6 @@
  */
 export type ProjectKind = 'Personal build' | 'Product design' | 'Product strategy';
 export type ProjectStatus = 'Complete' | 'In progress';
-export type PreviewKind = 'image' | 'map-placeholder' | 'blueprint-placeholder';
 
 export type FeaturedProject = {
   id: string;
@@ -13,12 +12,11 @@ export type FeaturedProject = {
   headline: string;
   intro: string;
   shipped: string;
-  constraint: string;
+  problem: string;
   decision: string;
   result: string;
   image: string;
   mobileImage?: string;
-  preview: PreviewKind;
   imageAlt: string;
   live?: string;
   order: string;
@@ -30,10 +28,10 @@ export const featuredProjects: FeaturedProject[] = [
     headline: 'Giving everyday kindness a place to leave a trace.',
     intro: 'A shared meadow where small acts of kindness inspire friends to do the same, creating a lasting world.',
     shipped: 'A deployed V1 demo with private shared meadows, kindness logs, paths, and inventory.',
-    constraint: 'A good deed shouldn’t require a five-minute form to remember it.',
+    problem: 'Regular acts of kindness can be hard to sustain when its impact can’t be seen, but like desire lines, they create lasting impact by inspiring those around them to follow in their foosteps.',
     decision: 'Made logging lightweight and let a shared world tell the longer story.',
     result: 'A living, playful space that grows with the group.',
-    image: '/kindlines_desktop.png', preview: 'image',
+    image: '/kindlines_desktop.png',
     mobileImage: '/kindlines_mobile.png',
     imageAlt: 'Existing Kind Lines pixel-art world illustration',
     live: 'https://kind-lines.vercel.app', order: '01',
@@ -43,10 +41,10 @@ export const featuredProjects: FeaturedProject[] = [
     headline: 'A campus map for the stories you want to keep.',
     intro: 'A map-first memory diary and exploration companion, starting with Western University.',
     shipped: 'A private-testing build featuring 54 manually curated places.',
-    constraint: 'No paid map APIs; keep the experience inside the app.',
+    problem: 'Many students don’t realize they still have so many parts of their campus they haven’t explored until it’s time to leave it.',
     decision: 'Prioritized memories anchored to places over another generic campus checklist.',
     result: 'Drop-a-pin memories, visited places, and a fridge-magnet-inspired time capsule.',
-    image: '/campuscapsule_desktop.png', preview: 'image',
+    image: '/campuscapsule_desktop.png',
     mobileImage: '/campuscapsule_mobile.png',
     imageAlt: 'Existing map illustration', order: '02',
   },
@@ -55,10 +53,10 @@ export const featuredProjects: FeaturedProject[] = [
     headline: 'What if financial planning felt less abstract?',
     intro: 'An interactive assessment with a living blueprint object, projections, and what-if scenarios.',
     shipped: 'A working assessment, results journey, and adjustable investment scenarios.',
-    constraint: 'Make complex numbers navigable without dressing guesses up as certainty.',
+    problem: 'Financial planning is often abstract and overwhelming, making it hard to make meaningful decisions, especially when time horizon for achieving financial goals is so uncertain.',
     decision: 'Let the object assemble alongside the assessment, then shift into a flexible results view.',
     result: 'An exploratory model built to make choices easier to examine—not to promise outcomes.',
-    image: '/millionways.png', preview: 'image',
+    image: '/millionways.png',
     mobileImage: '/millionways.png',
     imageAlt: 'Existing blueprint illustration', order: '03',
   },
@@ -67,10 +65,10 @@ export const featuredProjects: FeaturedProject[] = [
     headline: 'A calmer way to practice letting go.',
     intro: 'A guided mindfulness intervention for patients between therapy sessions.',
     shipped: 'An interaction designed and implemented in the app used by clinics.',
-    constraint: 'Minimize typing and taps when someone is already having a difficult moment.',
+    problem: 'Therapists struggle to track their patients’ progress between sessions, but patients need low-friction, low-pressure ways to complete assigned intervnetions.',
     decision: 'Chose ink dissolving in water over more text-heavy metaphors.',
     result: 'A low-friction, visually guided moment within Lilac Care.',
-    image: '/lilac_desktop.png', preview: 'image',
+    image: '/lilac_desktop.png',
     mobileImage: '/lilac_mobile.png',
     imageAlt: 'Lilac Care mindfulness intervention icon', order: '04',
   },
@@ -79,10 +77,10 @@ export const featuredProjects: FeaturedProject[] = [
     headline: 'Creative habits, minus the pressure to be good at them.',
     intro: 'A product concept developed through a BrainStation PM certification project.',
     shipped: 'A product strategy presentation and front-end prototype.',
-    constraint: 'Starting a hobby often feels harder than scrolling instead.',
+    problem: 'Starting a hobby often feels harder than scrolling instead, but creativity is also a habit, so starting with small acts can still combat "autopilot" living.',
     decision: 'Make the first creative step intentionally small and approachable.',
     result: 'A research-led concept focused on lowering the barrier to beginning.',
-    image: '/minit_desktop.png', preview: 'image',
+    image: '/minit_desktop.png',
     mobileImage: '/minit_mobile.png',
     imageAlt: 'Minit app logo', order: '05',
   },
@@ -91,10 +89,10 @@ export const featuredProjects: FeaturedProject[] = [
     headline: 'Beyond the streak: learning that sticks.',
     intro: 'A Duolingo product case study completed for the Ivey Product Management Society Fellowship.',
     shipped: 'A proposed ML-assisted feature, mockups, and product requirements document.',
-    constraint: 'A daily streak is not necessarily a measure of meaningful learning.',
+    problem: 'Many users, especially those on the Free tier, easily maintain a daily streak, but they do not meaningfully learn.',
     decision: 'Explore ways to optimize for actual learning, not only lesson completion.',
     result: 'A product proposal and documented requirements, not a shipped Duolingo feature.',
-    image: '/duolingo_desktop.png', preview: 'image',
+    image: '/duolingo_desktop.png',
     mobileImage: '/duolingo_mobile.png',
     imageAlt: 'Duolingo app logo', order: '06',
   },

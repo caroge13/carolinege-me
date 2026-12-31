@@ -16,7 +16,6 @@ export interface Project {
   id: string;
   title: string;
   status: "Completed" | "In progress";
-  lifecycleStep?: string;
   description: string;
   vision?: string;
   impact?: string;
@@ -26,7 +25,6 @@ export interface Project {
   websiteLink?: string;
   deckLink?: string;
   docLink?: string;
-  image?: string;
   projectContent?: {
     [key: string]: ProjectContentValue;
   };
@@ -103,7 +101,6 @@ export const projects: Project[] = [
     skills: ["Product Management Process", "Hypothesis Testing", "User Research & Personas", "Value Proposition", "Product Strategy"],
     deckLink: "https://www.figma.com/deck/K1kNXnfFxykI7URnJ6wDrw",
     figmaLink: "https://www.figma.com/make/sFDYFWEiQrZFx3mqHqzQDY/BrainStation---Minit-Mockup?t=4tT0YZ8cL6GwxvxJ-1",
-    image: "/minit_project.png",
     projectContent: {
       "inspo": "I realized that creative habits are harder and harder to start, with passive consumption requiring much lower activation energy, and not requiring us to be that present. However, starting a new creative habit doesn't mean creating the next Van Gogh painting right away, it can be as simple as noticing something beautiful in the world and drawing a quick scribble of it.",
       "strategy slidedeck": [
@@ -120,10 +117,9 @@ export const projects: Project[] = [
     description: "Conducted a product case study and proposed a new ML optimization feature for Duolingo, project for Ivey Product Management Society Fellowship.",
     vision: "Encourage users to meaningfully learn a language on Duolingo, and eventually convert to a paid tier.",
     skills: ["Product Management Process", "PRD Writing", "User Research & Personas", "Machine Learning", "Product Strategy"],
-    deckLink: "https://docs.google.com/presentation/d/1R3HkWpqjj09vw5yyflh-X9T76Ox4xtLm/edit?usp=sharing&ouid=111978734295830700627&rtpof=true&sd=true", //TODO: update icon accordingly
+    deckLink: "https://docs.google.com/presentation/d/1R3HkWpqjj09vw5yyflh-X9T76Ox4xtLm/edit?usp=sharing&ouid=111978734295830700627&rtpof=true&sd=true",
     figmaLink: "https://www.figma.com/design/niXRe1oe0zNzZyc5upKBmj/IPS-Fellowship---Duolingo-MOCKUP?node-id=0-1&t=bVAYW5byDC3t0L6I-1",
     docLink: "https://docs.google.com/document/d/1XbNwi4FptOY3iCNhrxg-xdJlnrTv9EPPycFOYwIpOBs/edit?usp=sharing",
-    image: "/duolingo_project.png",
     projectContent: {
       "objective": "Many of Duolingo's users complete lessons on the app in order to maintain a daily streak, but do not actually learn meaningfully, leading to high retention and low churn, but also low time spent on the app and low conversion to paid tiers. My goal was to propose a solution that would combat this.",
       "presentation slidedeck": [
@@ -132,33 +128,6 @@ export const projects: Project[] = [
       ]
     }
   }
-];
-
-export const projectBacklog = [
-  {
-    name: "solo sundays",
-    vision: "similar to google maps, but for solo activities and events in the city, allowing for community contributions and help people be more comfortable with being alone.",
-  },
-  {
-    name: "who wants to be a millionaire?",
-    vision: "machine learning project that integrates a Kaggle dataset to assess likelihood of a user becoming a millionaire, and offer personalized (non-expert) advice to increase likelihood.",
-  },
-  {
-    name: "no-doom-and-despair-here",
-    vision: "activities that rewire our brains to think more positively, with one feature to be included to be scraping good news across a number of topics.",
-  },
-  {
-    name: "human as a second language",
-    vision: "simulated CAPTCHA activities, but for humans, much more than current CAPTCHA's are 'for humans'. essentially, things about us that we might not even realize about ourselves. for example, picking which street feels aesthetically right without being able to explain why.",
-  },
-  {
-    name: "map diary",
-    vision: "inspired by me realizing that i'm about to enter my 5th year of university but still haven't seen some buildings or areas of campus, this is similar to google maps, but i can note my favourite places and why, as well as attach text/photo memories to locations.",
-  },
-  {
-    name: "host helper",
-    vision: "project implementing AI that will help individuals who want to host, have so much inspiration saved on their Instagram, TikTok, Pinterest etc., but can't bridge the gap between wanting to host, having a general vision, and actually executing it. This app would give the user explicit steps to get there.",
-  },
 ];
 
 export const getProjectById = (id: string): Project | undefined => {
